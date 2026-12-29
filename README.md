@@ -8,8 +8,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-macOS-lightgrey" alt="Platform">
-  <img src="https://img.shields.io/badge/swift-6.0-orange" alt="Swift">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
+  <a href="https://github.com/Yegor689/Quillpoint/actions/workflows/tests.yml"><img src="https://github.com/Yegor689/Quillpoint/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
 </p>
 
 Quillpoint keeps your work in plain, nestable lists you can fly through without
@@ -42,12 +42,16 @@ gone.
   open, a recovery screen restores it from a backup or JSON without touching
   what's there.
 
-## Requirements
+## Install
 
-- macOS 15 or later
-- Xcode 16 or later
+Download the latest version from [Releases](https://github.com/Yegor689/Quillpoint/releases/latest)
+and move **Quillpoint.app** to your Applications folder. It needs macOS 15.6 or
+later on Apple Silicon. The app isn't notarized by Apple, so macOS warns on the
+first launch; the release notes explain how to open it.
 
-## Getting Started
+## Build it yourself
+
+You need Xcode 26 or later.
 
 ```bash
 git clone https://github.com/Yegor689/Quillpoint.git
@@ -55,6 +59,18 @@ git clone https://github.com/Yegor689/Quillpoint.git
 
 Open `TaskTracker.xcodeproj` in Xcode and run (⌘R). No dependencies, no setup —
 pure SwiftUI and SwiftData.
+
+## Engineering highlights
+
+- **Data model.** Projects, tasks and one level of subtasks, with every task
+  required to belong to a project. See [docs/MODEL.md](docs/MODEL.md).
+- **Migrations that leave your data alone.** Older stores are backed up, then
+  upgraded through a versioned schema. A store that won't open stays where it is.
+- **Consistent backups.** SQLite's `VACUUM INTO` copies the live store in one
+  transaction. A restore first saves the current data, and stops if it can't.
+- **Tests from real failures.** The suite includes a store written by the real
+  1.0.x app, because a store made by the current code missed a migration bug.
+  [The case study](docs/case-study-migration.md) tells how.
 
 ## Architecture
 
@@ -66,6 +82,18 @@ consistent, self-contained copy (no `-wal`/`-shm` sidecars), and restore happens
 in place so the window updates live. See
 [docs/MODEL.md](docs/MODEL.md) for the data model and a view/manager breakdown.
 
+## Tests
+
+In Xcode, press ⌘U. The tests also run in GitHub Actions on every push to `main`.
+
+The tests run inside the app, which opens your Quillpoint data when it starts. If
+you use Quillpoint on the same Mac, make a backup first.
+
+## How it was made
+
+Quillpoint is Yegor's project, developed with Claude Code as an AI coding
+assistant. The commits it helped write name it as co-author.
+
 ## License
 
-MIT
+[MIT](LICENSE)

@@ -1,6 +1,11 @@
 # Migration Architecture for Quillpoint
 
-*Safe schema evolution for live customer data. Saved for later — not yet implemented.*
+*Safe schema evolution for live customer data.*
+
+> **Status: implemented** in 1.1.0 and corrected in 1.1.1. This is the original
+> plan, so it describes the code as it was before. For the current behavior see
+> [MODEL.md](MODEL.md), and for what went wrong on the way see the
+> [case study](case-study-migration.md).
 
 ## Context
 
@@ -33,8 +38,8 @@ currently means silent total loss.
   NOTE (updated after v1.1.0): an earlier version of this doc said "quarantine + halt"
   — automatically moving the store aside on failure. That shipped in 1.1.0 and caused
   data-loss-by-omission: "Try Again" then found no store and silently opened blank.
-  Do NOT reintroduce automatic quarantine. See [[migration-tests-sigtrap-on-beta]] and
-  the versioned-schema-shape memory for the related migration bug.
+  Do NOT reintroduce automatic quarantine. See the
+  [case study](case-study-migration.md) for the related migration bug.
 
 ## Architecture
 
