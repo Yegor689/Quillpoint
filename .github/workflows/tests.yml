@@ -10,10 +10,9 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-15
+    # Not macos-15: deleting crashes there (see "Known issue" in the README).
+    runs-on: macos-26
     timeout-minutes: 30
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_26.3.app
     steps:
       - uses: actions/checkout@v7
       - name: Build and test
