@@ -45,14 +45,14 @@ gone.
 ## Install
 
 Download the latest version from [Releases](https://github.com/Yegor689/Quillpoint/releases/latest)
-and move **Quillpoint.app** to your Applications folder. Use it on macOS 26
-or later, on Apple Silicon. The app isn't notarized by Apple, so macOS warns on
-the first launch; the release notes explain how to open it.
+and move **Quillpoint.app** to your Applications folder. It needs macOS 26 or
+later on Apple Silicon. The app isn't notarized by Apple, so macOS warns on the
+first launch; the release notes explain how to open it.
 
-**Known issue on macOS 15:** the app opens, but it can crash when you delete a
-task or project, restore a backup, or import data that replaces what's there.
-SwiftData on macOS 15 stops the app when a task loses its required project. The
-same tests pass on macOS 26.
+**Don't use versions 1.1.0 to 1.3.2 on macOS 15.** They open there, but can crash
+when you delete a task or project, restore a backup, or import data that replaces
+what's there: SwiftData on macOS 15 stops the app when a task loses its required
+project. Versions after 1.3.2 need macOS 26.
 
 ## Build it yourself
 

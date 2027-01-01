@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   test:
-    # Not macos-15: deleting crashes there (see "Known issue" in the README).
+    # The app needs macOS 26 (see "Install" in the README).
     runs-on: macos-26
     timeout-minutes: 30
     steps:
